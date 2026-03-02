@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Handora — Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Handora</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart <span id="cart-count" class="cart-count">0</span></a>
+      <div class="user-menu-wrapper">
+        <a id="account-link" href="login.html" class="user-link">Login</a>
+        <button id="user-menu-btn" class="user-menu-btn" style="display:none"></button>
+        <div id="user-dropdown" class="user-dropdown" style="display:none">
+          <div class="user-dropdown-header"><span id="user-phone"></span></div>
+          <a href="#" onclick="openProfileModal();return false;" class="dropdown-item">👤 Profile & Settings</a>
+          <a href="#" onclick="openOrdersModal();return false;" class="dropdown-item">📦 Order Summary</a>
+          <a href="#" onclick="logout();return false;" class="dropdown-item">🚪 Logout</a>
+        </div>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Checkout</h1>
+    <form id="checkout-form" class="checkout-form">
+      <label>Full Name<input id="name" required></label>
+      <label>Phone Number<input id="phone" required></label>
+      <label>Address<textarea id="address" rows="2" required></textarea></label>
+      <label>City<input id="city" required></label>
+      <div id="checkout-summary" class="checkout-summary">
+        <!-- order summary inserted here -->
+      </div>
+      <button class="btn" type="submit">Submit Order</button>
+    </form>
+    <div id="order-success" class="order-success" style="display:none">
+      <h2>Order Successful</h2>
+      <p id="order-id"></p>
+      <a href="account.html" class="btn">View Account</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Handora</strong>
+    </div>
+  </footer>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Your Profile</h2>
+        <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-avatar" class="modal-avatar" src="https://picsum.photos/80/80?random=5" alt="avatar">
+        <label><span>Name</span><input id="modal-name" placeholder="Your name"></label>
+        <label><span>Phone</span><input id="modal-phone" disabled></label>
+        <label><span>Email</span><input id="modal-email" placeholder="your@email.com"></label>
+        <label><span>Upload Profile Picture</span><input id="modal-avatar-upload" type="file" accept="image/*"></label>
+        <button class="btn" onclick="saveProfileFromModal()">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div id="orders-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Order Summary</h2>
+        <button class="modal-close" onclick="closeOrdersModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

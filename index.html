@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Handora — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">Handora</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Categories</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart <span id="cart-count" class="cart-count">0</span></a>
+      <div class="user-menu-wrapper">
+        <a id="account-link" href="login.html" class="user-link">Login</a>
+        <button id="user-menu-btn" class="user-menu-btn" style="display:none"></button>
+        <div id="user-dropdown" class="user-dropdown" style="display:none">
+          <div class="user-dropdown-header"><span id="user-phone"></span></div>
+          <a href="#" onclick="openProfileModal();return false;" class="dropdown-item">👤 Profile & Settings</a>
+          <a href="#" onclick="openOrdersModal();return false;" class="dropdown-item">📦 Order Summary</a>
+          <a href="#" onclick="logout();return false;" class="dropdown-item">🚪 Logout</a>
+        </div>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Discover quality products on Handora</h1>
+        <p>Simple demo eCommerce for learning and prototyping.</p>
+        <a class="btn" href="products.html">Shop Now</a>
+      </div>
+      <img class="hero-img" src="./images/Dynamic Website Banner with Grid-Based Layout.png" alt="hero banner">
+    </section>
+
+    <section class="categories" id="featured-cats">
+      <h2>Featured Categories</h2>
+      <div class="cat-grid">
+        <a class="cat-card" href="products.html?category=Electronics">Electronics</a>
+        <a class="cat-card" href="products.html?category=Fashion">Fashion</a>
+        <a class="cat-card" href="products.html?category=Home%20%26%20Kitchen">Home & Kitchen</a>
+        <a class="cat-card" href="products.html?category=Accessories">Accessories</a>
+      </div>
+    </section>
+
+    <section class="products" id="featured-products">
+      <h2>Featured Products</h2>
+      <div id="product-list" class="product-grid">
+        <!-- products inserted by script -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Contact</strong>
+      <p>Email: support@handora.local</p>
+      <p>Phone: +123 456 7890</p>
+    </div>
+    <div>
+      <strong>Links</strong>
+      <p><a href="products.html">Products</a> · <a href="cart.html">Cart</a> · <a href="login.html">Account</a></p>
+    </div>
+  </footer>
+
+  <!-- Profile Modal -->
+  <div id="profile-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Your Profile</h2>
+        <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-avatar" class="modal-avatar" src="https://picsum.photos/80/80?random=5" alt="avatar">
+        <label><span>Name</span><input id="modal-name" placeholder="Your name"></label>
+        <label><span>Phone</span><input id="modal-phone" disabled></label>
+        <label><span>Email</span><input id="modal-email" placeholder="your@email.com"></label>
+        <label><span>Upload Profile Picture</span><input id="modal-avatar-upload" type="file" accept="image/*"></label>
+        <button class="btn" onclick="saveProfileFromModal()">Save Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div id="orders-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Order Summary</h2>
+        <button class="modal-close" onclick="closeOrdersModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
